@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data (download with scripts/download_data.py)
+data/
+*.duckdb
+*.duckdb.wal
+models/
+.DS_Store
