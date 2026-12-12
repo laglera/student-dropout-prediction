@@ -38,6 +38,21 @@ reported per module so this effect is visible.
 - Random split across presentations: simplest, but less realistic because of the time
   leakage described above.
 
+## 3. Students who withdraw before the course starts
+
+**Decision:** exclude students whose unregistration date is on or before day 0 (the
+course start).
+
+**Why:** dropout only makes sense for students who actually started the course. These
+students leave before there is any interaction or assessment data, so no early-warning
+model based on course activity could ever flag them in time.
+
+**Impact:** 3,097 enrolments removed (30.7 % of all unregistrations). The dataset goes
+from 32,593 to 29,496 enrolments, and the withdrawal rate from 31.2 % to 24.0 %.
+
+**Note:** the same rule extends to any prediction week: a model that predicts at week N
+should only score students who are still enrolled at week N.
+
 ## Findings from the exploratory analysis
 
 - 32,593 student enrolments. Final results: Pass 37.9 %, Withdrawn 31.2 %, Fail 21.6 %,
@@ -47,3 +62,6 @@ reported per module so this effect is visible.
   is the first reference any model has to beat.
 - Not every module runs in every presentation: AAA only in October (J), CCC only in
   2014, EEE and GGG not in 2013B.
+- Unregistration dates: median on day 27, so withdrawal concentrates early in the
+  course. 30.7 % of unregistrations happen on or before day 0. The latest one is on
+  day 444, beyond the length of any course, and is likely a data anomaly.
