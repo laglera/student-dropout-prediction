@@ -53,6 +53,29 @@ from 32,593 to 29,496 enrolments, and the withdrawal rate from 31.2 % to 24.0 %.
 **Note:** the same rule extends to any prediction week: a model that predicts at week N
 should only score students who are still enrolled at week N.
 
+## 4. Prediction point and data cut-off
+
+**Decision:** predict at a fixed week of the course, using only data available up to
+that week, for every student. Start with week 4; once the pipeline works, repeat for
+weeks 2, 4, 6 and 8 and compare.
+
+**Why:** at prediction time the university does not yet know who will withdraw, so the
+model can only see what has happened so far. Comparing several weeks answers the main
+question of the project: how early can dropout be detected reliably. Predicting earlier
+reaches more students but with less data; predicting later is more accurate but too late
+for many of them (20 % of in-course withdrawals happen by week 2 and half by week 11).
+
+**Rules:**
+- Features are cut at the prediction week, never at each student's unregistration date.
+  Cutting at the unregistration date would give withdrawn students artificially short
+  activity histories and leak the outcome into the features.
+- Only students still enrolled at the prediction week are scored (extends decision 3).
+
+**Why the unregistration date cannot be used as a cut-off:** 952 of the 6,975 students
+who withdrew after the course started (13.6 %) still have activity in the learning
+platform after their recorded unregistration date, typically within 10 days. The date is
+an administrative record, not the moment the student actually disengaged.
+
 ## Findings from the exploratory analysis
 
 - 32,593 student enrolments. Final results: Pass 37.9 %, Withdrawn 31.2 %, Fail 21.6 %,
@@ -65,3 +88,7 @@ should only score students who are still enrolled at week N.
 - Unregistration dates: median on day 27, so withdrawal concentrates early in the
   course. 30.7 % of unregistrations happen on or before day 0. The latest one is on
   day 444, beyond the length of any course, and is likely a data anomaly.
+- Weekly unregistrations after the course starts peak sharply in week 2 (about 1,060,
+  roughly 15 % of in-course withdrawals), compared with 200–370 in the surrounding weeks.
+  Possible causes: students realising the workload after the first week, or an
+  administrative or fee-related deadline. Not confirmed.
