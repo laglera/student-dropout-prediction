@@ -118,3 +118,22 @@ of the future withdrawals the model actually catches.
   Fail 103, Withdrawn 141, Pass 217, Distinction 299. About 1 % of Distinction students
   (around 30) had no clicks at all, so low activity is a signal, not a certainty.
   The trend of activity across weeks may matter more than the total.
+- Average weekly clicks per student (students enrolled at week 4): future withdrawals are
+  more active than future fails in weeks 1–5 (e.g. 56 vs 45 in week 1), the gap closes in
+  weeks 6–10 and the lines cross around week 11. After that, Withdrawn keeps falling while
+  Fail stabilises at 12–16 clicks. Students who fail are disengaged from the start;
+  students who withdraw disengage progressively. Part of the late Withdrawn decline is
+  mechanical (students who have left make no clicks).
+- All groups share the same calendar pattern (a peak in week 3, a dip in weeks 11–12,
+  likely assessments and holidays), so activity depends on the course calendar as well as
+  on the student.
+
+## Feature ideas (from the exploratory analysis)
+
+All computed only with data up to the prediction week:
+
+- Total clicks so far.
+- Trend: clicks in the last week compared with the average of the previous weeks.
+- Number of weeks with no clicks.
+- Clicks relative to the average of the same course in the same week.
+- Enrolment data from `student_info` (previous attempts, credits, education level...).
