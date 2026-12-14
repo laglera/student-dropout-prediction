@@ -76,6 +76,28 @@ who withdrew after the course started (13.6 %) still have activity in the learni
 platform after their recorded unregistration date, typically within 10 days. The date is
 an administrative record, not the moment the student actually disengaged.
 
+## 5. Target variable
+
+**Decision:** predict whether a student is *at risk*, defined as finishing the course as
+Withdrawn or Fail. Pass and Distinction are the negative class.
+
+**Why:** from the university's point of view both groups need support, and in the first
+weeks they behave similarly. Students who will fail are the least active from the start
+(median of 103 clicks in weeks 1–4, 10.1 % with no clicks at all), while students who
+will withdraw are still fairly active at that point (median 141) and disengage later.
+A withdrawal-only target would treat future fails as "safe" students.
+
+**Impact:** among students still enrolled at week 4, 44.2 % are at risk (12,168 of
+27,553), so the classes are close to balanced.
+
+**Follow-up:** results will also be broken down by Withdrawn and Fail, to check how many
+of the future withdrawals the model actually catches.
+
+**Alternatives considered:**
+- Withdrawn only: closer to the project's original name, but ignores students who stay
+  and fail.
+- Three or four classes: more informative, but harder to act on and to evaluate.
+
 ## Findings from the exploratory analysis
 
 - 32,593 student enrolments. Final results: Pass 37.9 %, Withdrawn 31.2 %, Fail 21.6 %,
@@ -92,3 +114,7 @@ an administrative record, not the moment the student actually disengaged.
   roughly 15 % of in-course withdrawals), compared with 200–370 in the surrounding weeks.
   Possible causes: students realising the workload after the first week, or an
   administrative or fee-related deadline. Not confirmed.
+- Clicks in weeks 1–4 (students still enrolled at week 4), median by final result:
+  Fail 103, Withdrawn 141, Pass 217, Distinction 299. About 1 % of Distinction students
+  (around 30) had no clicks at all, so low activity is a signal, not a certainty.
+  The trend of activity across weeks may matter more than the total.

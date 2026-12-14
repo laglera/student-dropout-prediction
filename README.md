@@ -1,10 +1,11 @@
 # Student Dropout Prediction
 
-Early-warning model to identify university students at risk of dropping out, using the
+Early-warning model to identify university students at risk of not completing their
+course (withdrawing or failing), using the
 **Open University Learning Analytics Dataset (OULAD)**: 32,593 student enrolments and
 more than 10 million daily interaction records from the virtual learning environment.
 
-The goal is not just to predict who will withdraw, but to find out **how early** in a
+The goal is not just to predict who is at risk, but to find out **how early** in a
 course the risk can be detected reliably enough to act on it.
 
 > Work in progress.
